@@ -367,28 +367,52 @@
   }
   .about-ring {
     position: absolute;
-    width: 360px; height: 360px;
+    width: 420px; height: 420px;
     border-radius: 50%;
-    border: 3px dashed rgba(91,79,207,0.2);
+    border: 2px dashed rgba(91,79,207,0.15);
     animation: spin 20s linear infinite;
   }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .about-tag {
+
+  .orbit-word {
     position: absolute;
     background: #fff;
-    border-radius: 16px;
-    padding: 10px 18px;
-    font-weight: 700;
-    font-size: 13px;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    z-index: 3;
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 4px 18px rgba(91,79,207,0.18);
+    white-space: nowrap;
+    z-index: 4;
+    border: 2px solid rgba(91,79,207,0.1);
   }
-  .about-tag-1 { top: 20px; right: 0; color: var(--purple); }
-  .about-tag-2 { bottom: 30px; left: 10px; color: #C0395B; }
-  .about-tag-3 { top: 50%; right: -20px; transform: translateY(-50%); color: #1E8449; }
+  /* 7 tags répartis à 360/7 ≈ 51.4° d'intervalle, rayon ~200px */
+  .orbit-word-1 { top: -18px;   left: 50%; transform: translateX(-50%);                     color: var(--purple); }
+  .orbit-word-2 { top: 22px;    right: -60px;                                                color: #C0395B; }
+  .orbit-word-3 { top: 50%;     right: -70px; transform: translateY(-50%);                  color: #1E8449; }
+  .orbit-word-4 { bottom: 22px; right: -60px;                                                color: #B8860B; }
+  .orbit-word-5 { bottom: -18px; left: 50%; transform: translateX(-50%);                    color: #9B59B6; }
+  .orbit-word-6 { bottom: 22px; left: -60px;                                                 color: #2980B9; }
+  .orbit-word-7 { top: 50%;     left: -70px; transform: translateY(-50%);                   color: #E96C8A; }
+  .orbit-word-8 { top: 22px;    left: -60px;                                                 color: #E67E22; }
+
+  .about-ring-text {
+    position: absolute;
+    width: 430px; height: 430px;
+    animation: spin 30s linear infinite;
+    overflow: visible;
+  }
+  .about-ring-text text {
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px;
+    font-weight: 800;
+    fill: var(--purple);
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .about-tag { display: none; }
 
   .about-text .section-desc { max-width: 100%; }
   .about-list {
@@ -464,6 +488,58 @@
   }
   .dispo-item:not(.active) .dispo-day { color: #2d2d4e; }
   .dispo-item:not(.active) .dispo-hours { color: #aaa; }
+
+  /* ─── DÉPLACEMENT ─── */
+  .deplacement {
+    background: var(--bg);
+  }
+  .deplacement-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .deplacement-card {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: #fff;
+    border-radius: 28px;
+    padding: 40px 48px;
+    box-shadow: 0 8px 40px rgba(91,79,207,0.1);
+    border: 2px solid rgba(91,79,207,0.07);
+    max-width: 720px;
+  }
+  .deplacement-icon {
+    font-size: 72px;
+    flex-shrink: 0;
+    animation: floatEmoji 3s ease-in-out infinite;
+  }
+  .deplacement-content h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--purple);
+    margin-bottom: 10px;
+  }
+  .deplacement-content p {
+    font-size: 15.5px;
+    color: #666;
+    line-height: 1.7;
+  }
+  .deplacement-adresse {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    background: #ede9ff;
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 50px;
+  }
+  @media (max-width: 600px) {
+    .deplacement-card { flex-direction: column; padding: 32px 24px; text-align: center; }
+  }
 
   /* ─── CONTACT ─── */
   .contact {
@@ -690,9 +766,14 @@
     <div class="about-visual reveal">
       <div class="about-ring"></div>
       <div class="about-circle">👦</div>
-      <div class="about-tag about-tag-1">📚 1ère</div>
-      <div class="about-tag about-tag-2">🍳 Cuisinier</div>
-      <div class="about-tag about-tag-3">🌟 Fiable</div>
+      <div class="orbit-word orbit-word-1">📚 1ère</div>
+      <div class="orbit-word orbit-word-2">🌟 Fiable</div>
+      <div class="orbit-word orbit-word-3">🍳 Cuisine</div>
+      <div class="orbit-word orbit-word-4">🎧 À l'écoute</div>
+      <div class="orbit-word orbit-word-5">😊 Gentil</div>
+      <div class="orbit-word orbit-word-6">📖 Bon en classe</div>
+      <div class="orbit-word orbit-word-7">🤝 Sociable</div>
+      <div class="orbit-word orbit-word-8">🎂 16 ans</div>
     </div>
     <div class="about-text reveal">
       <span class="section-label">👋 Qui suis-je ?</span>
@@ -770,7 +851,27 @@
   </div>
 </section>
 
-<!-- ─── CONTACT ─── -->
+<!-- ─── DÉPLACEMENT ─── -->
+<section class="deplacement" id="deplacement">
+  <div class="deplacement-inner">
+    <div class="section-header reveal">
+      <span class="section-label">🚲 Déplacement</span>
+      <h2 class="section-title">Comment je me déplace ?</h2>
+      <p class="section-desc">N'ayant pas encore le permis de conduire, je me déplace uniquement à vélo. Je suis donc disponible pour les familles situées à une distance raisonnable accessible à vélo.</p>
+    </div>
+    <div class="deplacement-card reveal">
+      <div class="deplacement-icon">🚲</div>
+      <div class="deplacement-content">
+        <h3>À vélo uniquement</h3>
+        <p>Sans permis de conduire, je me limite aux adresses accessibles à vélo depuis chez moi. N'hésitez pas à me contacter pour vérifier si votre domicile est dans ma zone — je ferai mon possible pour me rendre disponible !</p>
+        <div class="deplacement-adresse">
+          <span>📍</span>
+          <span>482 rue Gambetta, Les Abrets en Dauphiné 38480</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="contact" id="contact">
   <div class="contact-inner">
     <div class="section-header reveal">
