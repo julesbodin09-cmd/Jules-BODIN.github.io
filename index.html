@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby-Sitting – Jules Bodin</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --purple: #5B4FCF;
+    --violet: #9B59B6;
+    --pink: #E96C8A;
+    --yellow: #FDC82F;
+    --green: #27AE60;
+    --bg: #f4f0ff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    color: #2d2d4e;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(91,79,207,0.1);
+  }
+  .nav-logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--purple);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    color: #555;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--purple); color: #fff; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff !important;
+    padding: 10px 22px !important;
+    border-radius: 50px;
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(91,79,207,0.35); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 40px 60px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #ede9ff 0%, #fff0f7 50%, #f4f0ff 100%);
+  }
+
+  /* Floating blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    pointer-events: none;
+    animation: drift 10s ease-in-out infinite alternate;
+  }
+  .blob-1 { width: 500px; height: 500px; background: var(--purple); top: -150px; left: -150px; animation-delay: 0s; }
+  .blob-2 { width: 400px; height: 400px; background: var(--pink); bottom: -100px; right: -100px; animation-delay: 3s; }
+  .blob-3 { width: 300px; height: 300px; background: var(--yellow); top: 40%; left: 30%; animation-delay: 6s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.08); }
+  }
+
+  .hero-content {
+    max-width: 700px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-emoji {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 16px;
+    animation: floatEmoji 3s ease-in-out infinite;
+  }
+  @keyframes floatEmoji {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  .hero-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(52px, 8vw, 80px);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-name-block {
+    display: inline-block;
+    background: #fff;
+    border-radius: 24px;
+    padding: 16px 40px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 40px rgba(91,79,207,0.15);
+    border: 2px solid rgba(91,79,207,0.08);
+  }
+  .hero-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--purple);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--violet), var(--purple));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    padding: 5px 18px;
+    margin-top: 6px;
+  }
+
+  .hero-intro {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 36px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-intro strong { color: var(--purple); }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(91,79,207,0.4);
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(91,79,207,0.5); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: var(--purple);
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid rgba(91,79,207,0.2);
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--purple); background: #f0edff; transform: translateY(-2px); }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #bbb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce2 2s ease-in-out infinite;
+  }
+  .scroll-hint .arrow { font-size: 20px; }
+  @keyframes bounce2 {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 100px 40px;
+  }
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: #ede9ff;
+    color: var(--purple);
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    color: #2d2d4e;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .section-desc {
+    font-size: 17px;
+    color: #777;
+    line-height: 1.7;
+    max-width: 540px;
+  }
+  .section-header { margin-bottom: 56px; }
+
+  /* ─── ATOUTS ─── */
+  .atouts {
+    background: #fff;
+  }
+  .atouts-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    border-radius: 24px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .card::after {
+    content: '';
+    position: absolute;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    bottom: -40px; right: -40px;
+    opacity: 0.15;
+  }
+  .card-icon { font-size: 44px; margin-bottom: 16px; display: block; }
+  .card-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .card-desc { font-size: 14.5px; line-height: 1.6; }
+
+  .c-purple { background: #EDE7FF; }
+  .c-purple::after { background: var(--purple); }
+  .c-purple .card-title { color: var(--purple); }
+  .c-purple .card-desc { color: #7c6faa; }
+
+  .c-pink { background: #FFE8F2; }
+  .c-pink::after { background: var(--pink); }
+  .c-pink .card-title { color: #C0395B; }
+  .c-pink .card-desc { color: #a0607a; }
+
+  .c-yellow { background: #FFFAE0; }
+  .c-yellow::after { background: var(--yellow); }
+  .c-yellow .card-title { color: #B8860B; }
+  .c-yellow .card-desc { color: #9a7a30; }
+
+  .c-green { background: #E6F9EE; }
+  .c-green::after { background: var(--green); }
+  .c-green .card-title { color: #1E8449; }
+  .c-green .card-desc { color: #4a9b6a; }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--bg);
+  }
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .about-circle {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    box-shadow: 0 24px 80px rgba(91,79,207,0.35);
+    position: relative;
+    z-index: 2;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 24px 80px rgba(91,79,207,0.35); }
+    50%      { box-shadow: 0 32px 100px rgba(91,79,207,0.5); }
+  }
+  .about-ring {
+    position: absolute;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 3px dashed rgba(91,79,207,0.2);
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .about-tag {
+    position: absolute;
+    background: #fff;
+    border-radius: 16px;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 3;
+  }
+  .about-tag-1 { top: 20px; right: 0; color: var(--purple); }
+  .about-tag-2 { bottom: 30px; left: 10px; color: #C0395B; }
+  .about-tag-3 { top: 50%; right: -20px; transform: translateY(-50%); color: #1E8449; }
+
+  .about-text .section-desc { max-width: 100%; }
+  .about-list {
+    list-style: none;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #555;
+  }
+  .about-list li .check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-radius: 50%;
+    color: #fff;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── DISPO ─── */
+  .dispo {
+    background: #fff;
+  }
+  .dispo-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .dispo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .dispo-item {
+    background: #f8f6ff;
+    border-radius: 20px;
+    padding: 28px 16px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .dispo-item.active {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 10px 32px rgba(91,79,207,0.3);
+    transform: translateY(-4px);
+  }
+  .dispo-item .dispo-emoji { font-size: 32px; display: block; margin-bottom: 10px; }
+  .dispo-item .dispo-day {
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .dispo-item .dispo-hours {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .dispo-item:not(.active) .dispo-day { color: #2d2d4e; }
+  .dispo-item:not(.active) .dispo-hours { color: #aaa; }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: linear-gradient(135deg, #5B4FCF 0%, #9B59B6 50%, #E96C8A 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -200px; left: -200px;
+  }
+  .contact::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    bottom: -100px; right: -100px;
+  }
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .contact .section-label { background: rgba(255,255,255,0.15); color: #fff; }
+  .contact .section-title { color: #fff; }
+  .contact .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 48px; max-width: 480px; }
+
+  .contact-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 48px 40px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+  }
+  .contact-card .phone-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .phone-number {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(36px, 7vw, 56px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+  .contact-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(91,79,207,0.4);
+    transition: all 0.25s;
+  }
+  .btn-call:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(91,79,207,0.5); }
+
+  .btn-sms {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f4f0ff;
+    color: var(--purple);
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: 2px solid rgba(91,79,207,0.15);
+  }
+  .btn-sms:hover { background: var(--purple); color: #fff; transform: translateY(-2px); }
+
+  .contact-note {
+    margin-top: 24px;
+    font-size: 14px;
+    color: #aaa;
+    font-weight: 600;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1a1830;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 32px 40px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  footer span { color: rgba(255,255,255,0.7); }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about-circle { width: 220px; height: 220px; font-size: 80px; }
+    .about-ring { width: 260px; height: 260px; }
+    .contact-card { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#">Jules</a>
+  <ul class="nav-links">
+    <li><a href="#atouts">Atouts</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#dispo">Disponibilités</a></li>
+    <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-content">
+    <span class="hero-emoji">🧡</span>
+    <h1 class="hero-title">Baby-Sitting</h1>
+    <p class="hero-sub">Garde d'enfants à domicile</p>
+
+    <div class="hero-name-block">
+      <div class="hero-name">Jules Bodin</div>
+      <div class="hero-badge">📚 1ère — Lycéen sérieux & disponible</div>
+    </div>
+
+    <p class="hero-intro">
+      Vous cherchez une garde <strong>fiable et chaleureuse</strong> pour vos enfants ?<br>
+      Je suis disponible et à votre service, soirs et week-ends ! 😊
+    </p>
+
+    <div class="hero-btns">
+      <a href="tel:0631100193" class="btn-primary">📞 Appeler Jules</a>
+      <a href="#atouts" class="btn-secondary">Découvrir mes atouts ↓</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Défiler</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- ─── ATOUTS ─── -->
+<section class="atouts" id="atouts">
+  <div class="atouts-inner">
+    <div class="section-header reveal">
+      <span class="section-label">✨ Pourquoi moi ?</span>
+      <h2 class="section-title">Mes atouts</h2>
+      <p class="section-desc">Ce qui fait de moi un baby-sitter de confiance, en qui vous pouvez avoir pleine confiance.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card c-purple reveal">
+        <span class="card-icon">👨‍👩‍👧‍👦</span>
+        <div class="card-title">Famille nombreuse</div>
+        <div class="card-desc">Je viens d'une grande famille : je suis habitué à m'occuper d'enfants avec calme et bienveillance, même quand ils sont plusieurs !</div>
+      </div>
+      <div class="card c-pink reveal">
+        <span class="card-icon">🍳</span>
+        <div class="card-title">Je cuisine !</div>
+        <div class="card-desc">Je peux préparer de bons petits plats pour vos enfants — goûters maison, dîners équilibrés, tout est possible !</div>
+      </div>
+      <div class="card c-yellow reveal">
+        <span class="card-icon">🌟</span>
+        <div class="card-title">De l'expérience</div>
+        <div class="card-desc">Grâce à ma grande famille, j'ai une vraie expérience concrète avec les tout-petits comme les plus grands.</div>
+      </div>
+      <div class="card c-green reveal">
+        <span class="card-icon">📖</span>
+        <div class="card-title">Aide aux devoirs</div>
+        <div class="card-desc">Lycéen en 1ère, je peux aussi aider votre enfant dans ses apprentissages et révisions scolaires.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-ring"></div>
+      <div class="about-circle">👦</div>
+      <div class="about-tag about-tag-1">📚 1ère</div>
+      <div class="about-tag about-tag-2">🍳 Cuisinier</div>
+      <div class="about-tag about-tag-3">🌟 Fiable</div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-label">👋 Qui suis-je ?</span>
+      <h2 class="section-title">À propos de Jules</h2>
+      <p class="section-desc">
+        Je m'appelle Jules Bodin, lycéen en 1ère. Sérieux et impliqué, je suis passionné par le contact avec les enfants et j'adore les accompagner dans leur quotidien.
+      </p>
+      <ul class="about-list">
+        <li>
+          <span class="check">✓</span>
+          <span><strong>Calme et patient</strong> — je sais m'adapter à chaque enfant et gérer les situations avec sérénité.</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span><strong>Responsable</strong> — lycéen sérieux, je comprends l'importance de la confiance que vous m'accordez.</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span><strong>Créatif</strong> — jeux, activités, histoires : je sais tenir les enfants occupés et heureux.</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span><strong>Flexible</strong> — disponible les soirs de semaine et les week-ends pour m'adapter à votre agenda.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DISPONIBILITÉS ─── -->
+<section class="dispo" id="dispo">
+  <div class="dispo-inner">
+    <div class="section-header reveal">
+      <span class="section-label">🗓️ Planning</span>
+      <h2 class="section-title">Disponibilités</h2>
+      <p class="section-desc">Je suis disponible en soirée et les week-ends. N'hésitez pas à me contacter pour vérifier mes disponibilités précises.</p>
+    </div>
+    <div class="dispo-grid">
+      <div class="dispo-item reveal">
+        <span class="dispo-emoji">📅</span>
+        <div class="dispo-day">Lundi</div>
+        <div class="dispo-hours">Soir</div>
+      </div>
+      <div class="dispo-item reveal">
+        <span class="dispo-emoji">📅</span>
+        <div class="dispo-day">Mardi</div>
+        <div class="dispo-hours">Soir</div>
+      </div>
+      <div class="dispo-item reveal">
+        <span class="dispo-emoji">📅</span>
+        <div class="dispo-day">Mercredi</div>
+        <div class="dispo-hours">Journée & Soir</div>
+      </div>
+      <div class="dispo-item reveal">
+        <span class="dispo-emoji">📅</span>
+        <div class="dispo-day">Jeudi</div>
+        <div class="dispo-hours">Soir</div>
+      </div>
+      <div class="dispo-item reveal">
+        <span class="dispo-emoji">📅</span>
+        <div class="dispo-day">Vendredi</div>
+        <div class="dispo-hours">Soir</div>
+      </div>
+      <div class="dispo-item active reveal">
+        <span class="dispo-emoji">🎉</span>
+        <div class="dispo-day">Samedi</div>
+        <div class="dispo-hours">Toute la journée</div>
+      </div>
+      <div class="dispo-item active reveal">
+        <span class="dispo-emoji">🎉</span>
+        <div class="dispo-day">Dimanche</div>
+        <div class="dispo-hours">Toute la journée</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-header reveal">
+      <span class="section-label">📞 Contact</span>
+      <h2 class="section-title">Contactez-moi</h2>
+      <p class="section-desc">Disponible et réactif ! Appelez-moi ou envoyez-moi un SMS pour discuter de vos besoins.</p>
+    </div>
+    <div class="contact-card reveal">
+      <p class="phone-label">📞 Mon numéro</p>
+      <span class="phone-number">06 31 10 01 93</span>
+      <div class="contact-actions">
+        <a href="tel:0631100193" class="btn-call">📞 Appeler</a>
+        <a href="sms:0631100193" class="btn-sms">💬 Envoyer un SMS</a>
+      </div>
+      <p class="contact-note">Jules Bodin — Disponible soirs & week-ends</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2025 <span>Jules Bodin</span> — Baby-Sitter à domicile 🧡</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 80 + 'ms';
+    observer.observe(el);
+  });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.background = a.getAttribute('href') === '#' + current ? '#ede9ff' : '';
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--purple)' : '';
+    });
+  });
+</script>
+</body>
+</html>
